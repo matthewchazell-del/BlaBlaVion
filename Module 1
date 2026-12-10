@@ -90,8 +90,9 @@ class Compagnie:
         
 
         
-        
-        
+
+"""
+TESTS
 
 A1 = Avion("F-HBXA", "Airbus A380", 180, "En vol")
 A2 = Avion("Q-JUHG", "Airbus A380", 180, "En vol")
@@ -122,3 +123,4 @@ print(Avion.rechercherAvion("I-OLPM"))
 A3.modifierAvion("B-OTOM", "Airbus A380", 360, "En maintenance")
 print(Avion.rechercherAvion("B-OTOM"))
 print(Avion.rechercherAvion("I-OLPM"))
+"""
