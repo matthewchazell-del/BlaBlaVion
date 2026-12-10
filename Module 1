@@ -13,17 +13,29 @@ class Avion:
         self.infos =[immatriculation,modele,capacite,etat,self.compagnie]
         self.all_infos.append(self.infos)
         
-    def __del__(self):                                   #PENSER A SUPR L'AVI0N DE LA COMPAGNIE AVANT DE SUPR L'AVION
+    def __del__(self):                                 #PENSER A SUPR L'AVI0N DE LA COMPAGNIE AVANT DE SUPR L'AVION
         del self.dict_Im_Comp[self.immatriculation]
         Avion.all_infos.remove(self.infos)
     
-    def rechercherAvion(immatriculation):
+    def rechercherAvion(immatriculation):               
         for L in Avion.all_infos:
             if L[0] == immatriculation:
                 return L
 
+    def modifierAvion(self, immatriculation, modele, capacite, etat):
+        self.all_infos.remove(self.infos)
+        del self.dict_Im_Comp[self.immatriculation]
+        self.immatriculation = immatriculation
+        self.modele = modele
+        self.capacite = capacite
+        self.etat = etat
+        self.dict_Im_Comp[self.immatriculation] = self.compagnie 
+        self.infos =[immatriculation,modele,capacite,etat,self.compagnie]
+        self.all_infos.append(self.infos)
 
-#METHODE MODIFIER A AJOUTER !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+
 
 
 
@@ -51,7 +63,7 @@ class Compagnie:
         Avion.dict_Im_Comp[avion.immatriculation] = "Aucune compagnie" 
         avion.infos[-1]= "Aucune compagnie"
         
-    def __del__(self):                                    #PENSER A SUPR LES AVI0NS DE LA COMPAGNIE AVANT DE SUPR LA COMPAGNIE
+    def __del__(self):                            #PENSER A SUPR LES AVI0NS DE LA COMPAGNIE AVANT DE SUPR LA COMPAGNIE
         self.listeCompagnie.remove(self.nom) 
         
         
@@ -103,4 +115,7 @@ print(Avion.all_infos)
 C2.ajouterAvion(A2)
 C2.ajouterAvion(A3)
 print(C2.consulterFlotte())
+print(Avion.rechercherAvion("I-OLPM"))
+A3.modifierAvion("B-OTOM", "Airbus A380", 360, "En maintenance")
+print(Avion.rechercherAvion("B-OTOM"))
 print(Avion.rechercherAvion("I-OLPM"))
