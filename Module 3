@@ -1,1 +1,56 @@
+class Terminal:
 
+    listeTerminal = []     
+    dict_Num_Dispo = {}    
+
+    def __init__(self, numero, disponibilite=True):
+        self.numero = numero
+        self.disponibilite = disponibilite
+        self.avion = "Aucun avion"
+
+    def ajouterTerminal(self):
+        if self.numero not in Terminal.listeTerminal:
+            Terminal.listeTerminal.append(self.numero)
+            Terminal.dict_Num_Dispo[self.numero] = self.disponibilite
+        else:
+            print("Le terminal", self.numero, "existe déjà")
+
+    def affecterTerminal(self, avion):
+        if self.disponibilite == True:
+            self.disponibilite = False
+            self.avion = avion.immatriculation
+            avion.terminal = self.numero
+            Terminal.dict_Num_Dispo[self.numero] = False
+        else:
+            print("Le terminal", self.numero, "n'est pas disponible")
+
+    def libererTerminal(self, avion):
+        self.disponibilite = True
+        self.avion = "Aucun avion"
+        avion.terminal = "Aucun terminal"
+        Terminal.dict_Num_Dispo[self.numero] = True
+
+    def __del__(self):                            
+        if self.numero in Terminal.listeTerminal:
+            Terminal.listeTerminal.remove(self.numero)
+            del Terminal.dict_Num_Dispo[self.numero]
+
+    def modifierNumero(self, NouveauNumero):
+        if self.numero in Terminal.listeTerminal:
+            Terminal.listeTerminal.remove(self.numero)
+            del Terminal.dict_Num_Dispo[self.numero]
+            self.numero = NouveauNumero
+            Terminal.listeTerminal.append(self.numero)
+            Terminal.dict_Num_Dispo[self.numero] = self.disponibilite
+        else:
+            self.numero = NouveauNumero
+
+    def listerTerminaux():
+        return Terminal.listeTerminal
+
+    def listerTerminauxDisponibles():
+        listeDispo = []
+        for numero, disponibilite in Terminal.dict_Num_Dispo.items():
+            if disponibilite == True:
+                listeDispo.append(numero)
+        return listeDispo
