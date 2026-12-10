@@ -13,7 +13,7 @@ class Avion:
         self.infos =[immatriculation,modele,capacite,etat,self.compagnie]
         self.all_infos.append(self.infos)
         
-    def __del__(self):
+    def __del__(self):                                   #PENSER A SUPR L'AVI0N DE LA COMPAGNIE AVANT DE SUPR L'AVION
         del self.dict_Im_Comp[self.immatriculation]
         Avion.all_infos.remove(self.infos)
     
@@ -22,7 +22,7 @@ class Avion:
             if L[0] == immatriculation:
                 return L
 
-#AJOUTER LE FAIT DE -1 SUR L'EFFECTIF DE LA COMPAGNIE QUAND ON DEL UN AVION
+
 #METHODE MODIFIER A AJOUTER !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 
@@ -51,7 +51,7 @@ class Compagnie:
         Avion.dict_Im_Comp[avion.immatriculation] = "Aucune compagnie" 
         avion.infos[-1]= "Aucune compagnie"
         
-    def __del__(self):                            #PENSER A SUPR LES AVI0NS DE LA COMPAGNIE AVANT DE SUPR LA COMPAGNIE
+    def __del__(self):                                    #PENSER A SUPR LES AVI0NS DE LA COMPAGNIE AVANT DE SUPR LA COMPAGNIE
         self.listeCompagnie.remove(self.nom) 
         
         
