@@ -24,6 +24,8 @@ class Avion:
         for L in Avion.all_infos:
             if L[0] == immatriculation:
                 return L
+            else:
+                return "Cette immatriculation n'existe pas"
 
     def modifierAvion(self, immatriculation, modele, capacite, etat):
         self.all_infos.remove(self.infos)
