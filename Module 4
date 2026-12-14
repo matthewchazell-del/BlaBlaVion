@@ -3,6 +3,9 @@
 
 from datetime import datetime
 
+import M1
+import M2
+
 class Passager:
     
     allPassengers=[]
@@ -61,28 +64,29 @@ class Reservation:
         
     def reserver(self,passager):
         if self.capacite == 0:
-            return "Impossible de réserver, capacité maximum"
+            print( f"Impossible de réserver sur {self.numeroReservation}, capacité maximum")
         elif self.capacite == 2:
             passager.reservations.append(self.numeroReservation)
             self.capacite -= 1
-            self.passengers.append(passager)
-            return "Reservation confirmée, une place restante"
+            self.passengers.append(f"{passager.nom} {passager.prenom}")
+            print (f"Reservation confirmée, une place restante de {passager.nom} {passager.prenom} sur {self.numeroReservation}")
         else : 
             passager.reservations.append(self.numeroReservation)
-            self.passengers.append(passager)
-            return "Reservation confirmée"
+            self.capacite -= 1
+            self.passengers.append(f"{passager.nom} {passager.prenom}")
+            print (f"Reservation confirmée de {passager.nom} {passager.prenom} sur {self.numeroReservation}")
             
     def annuler(self,passager):
-        if passager.volReserve == self.vol:
+        if self.numeroReservation in passager.reservations:
             passager.reservations.remove(self.numeroReservation)
             self.capacite += 1
-            self.passengers.remove(passager)
-            return "Annulation confirmée"
+            self.passengers.remove(f"{passager.nom} {passager.prenom}")
+            print( f"Annulation confirmée de {passager.nom} {passager.prenom} sur {self.numeroReservation}")
         else :
-            return "Ce passager n'a pas réservé ce vol"
+            print (f"{passager.nom} {passager.prenom} n'avait pas réservé {self.numeroReservation}")
         
     def listerPassagers(self):
-        return self.passagers
+        return self.passengers
     
     def controlerCapacite(self):
         return self.capacite
@@ -90,7 +94,7 @@ class Reservation:
 
 
 #TESTS
-"""        
+"""    
 P1=Passager("P001","Mary","Sacha","FR123")
 print(Passager.allPassengers)
 P1.modifierPassager("P002", "Hazell", "Matthew", "FR456")
@@ -104,4 +108,40 @@ print(Passager.allPassengers)
 print(Passager.rechercherIdentifiant("P003"))
 print(Passager.rechercherIdentifiant("P004"))
 print(Passager.rechercherNom("Hazell"))
+print(P1.listerReservations())
+
+C1 = M1.Compagnie("AirFrance", "AF", "France")
+C2 = M1.Compagnie("Ryanair", "FR", "Irlande")
+
+A1 = M1.Avion("F-HBXA", "Airbus A380", 180, "En vol")
+C1.ajouterAvion(A1)
+A2 = M1.Avion("Q-JUHG", "Airbus A380", 180, "En vol")
+C2.ajouterAvion(A2)
+
+V1 = M2.Vol("AF123-20270315", "Berlin", "Tokyo", "10/12/2026", "10h10")
+V1.affecterAvion(A1)
+V2 = M2.Vol("FR123-20270315", "NewYork", "Madrid", "18/01/2027", "14h40")
+V2.affecterAvion(A2)
+
+R1 = Reservation("R001", V1)
+R2 = Reservation("R002", V2)
+
+R1.reserver(P1) 
+R1.reserver(P2) 
+R2.reserver(P1) 
+R2.reserver(P3) 
+
+print(P1.listerReservations())
+print(P2.listerReservations())
+print(P3.listerReservations())
+
+R2.annuler(P1)
+print(P1.listerReservations())
+
+print(R1.controlerCapacite())
+print(R2.controlerCapacite())
+
+print(R1.listerPassagers())
+print(R2.listerPassagers())
+
 """
