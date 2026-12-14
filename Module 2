@@ -1,19 +1,23 @@
 # Module 2 - Gestion des vols et horaires
 
-from datetime import datetime
+import datetime
 import M1
+from erreurs import exiger, ErreurMetier
 
-maintenant = datetime.now()
-
-print(maintenant)
 
 class Vol:
     def __init__(self, numeroVol, origine, destination, date, heure, retard=0, statut="Programmé"): #Le retard est forcément exprimé en minutes
         self.numero = numeroVol
         self.origine = origine
         self.destination = destination
-        self.date = date
-        self.heure = heure
+        j, m, a = date.split("/")
+        self.annee = int(a)
+        self.mois = int(m)
+        self.jour = int(j)
+        h, minute = heure.split("h")
+        self.heure = int(h)
+        self.minute = int(minute)
+        self.date = datetime.datetime(self.annee, self.mois, self.jour, self.heure,  self.minute)
         self.compagnie = "aucune compagnie"
         self.avion = "aucun avion"
         self.statut = statut
@@ -22,15 +26,31 @@ class Vol:
         self.avion = avion
          
         
-    def modifierVol(self, retard):
-        a, b = maintenant.split(" ")
-        annee, mois, jour = a[0].split("-")
-        heure, minute, seconde = a[1].split(":")
+    def modifierVol(self, nouvelleDate, nouvelleHeure):
+        maintenant = datetime.datetime.now()
+        j1, m1, a1 = nouvelleDate.split("/")
+        a1 = int(a1)
+        m1 = int(m1)
+        j1 = int(j1)
+        h1, min1 = nouvelleHeure.split("h")
+        h1 = int(h1)
+        min1 = int(min1)
         
+        nouvelHoraire = datetime.datetime(a1, m1, j1, h1, min1)
+        exiger(nouvelHoraire > maintenant, "Vous ne pouvez pas choisir une date passée.")
         
-        if maintenant:
-            pass
+        self.annee = a1
+        self.mois = m1
+        self.jour = j1
+        self.heure = h1
+        self.minute = min1
+        self.date = datetime.datetime(self.annee, self.mois, self.jour, self.heure,  self.minute)
+        
     
+    def retarderVol(self, retard):
+        exiger(retard > 0, "Vous ne pouvez pas choisir de retard négatif.")
+        self.date += datetime.timedelta(minutes = retard)
+        
         
 class Horaire:
     def __init__(self, date, horairesPrevus, retard=0):
@@ -48,4 +68,9 @@ A1 = M1.Avion("F-HBXA", "Airbus A380", 180, "En vol")
 Vol1 = Vol("AF123-20270315", "Berlin", "Tokyo", "10/12/2026", "10h10")
 Vol1.affecterAvion(A1)
 print(Vol1.avion.immatriculation)
+Vol1.modifierVol("14/12/2026", "14h42")
+print(Vol1.date)
+Vol1.retarderVol(30)
+print(Vol1.date)
+
 
