@@ -54,3 +54,53 @@ class Terminal:
             if disponibilite == True:
                 listeDispo.append(numero)
         return listeDispo
+
+#------------------------------------------------------------------------------------------------------
+
+class Porte:
+    
+    listePorte = []
+    
+    def __init__(self,numero):
+        self .numero = numero
+        
+    def ajouterPorte(self):
+        if self.numero not in Porte.listePorte:
+            Porte.listePorte.append(self.numero)
+        else:
+            print("La Porte", self.numero, "existe déjà") 
+
+#------------------------------------------------------------------------------------------------------
+
+class piste:
+    
+    listepiste = []
+    
+    def __init__(self,numero,longueur,disponibilité = True ):
+        self.numero = numero
+        self.longueur = longueur 
+        self.disponibilité = disponibilité
+        
+    def ajouteropiste(self,):
+        if self.numero not in piste.listepiste:
+            piste.listepiste.append(self.numero)
+        else:
+            print("La piste",self.numero,"existe déja")
+            
+    def affecterpiste(self,avion):
+        if self.disponibilité == True:
+            self.avion = avion
+            avion.piste = self.numero
+            self.disponibilité = False
+            
+        else:
+            print("La piste",self.numero,"est indisponible")
+#------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
