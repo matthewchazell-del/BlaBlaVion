@@ -15,8 +15,9 @@ class Passager:
         self.nom = nom
         self.prenom = prenom
         self.docVoyage = docVoyage
-        self.reservations = []
-        self.fichePassager = [self.ID,self.nom,self.prenom,self.docVoyage,self.reservations]
+        self.reservationsConfirmees = []
+        self.reservationsAnnulees = []
+        self.fichePassager = [self.ID,self.nom,self.prenom,self.docVoyage,self.reservationsConfirmees]
         self.allPassengers.append(self.fichePassager)
         
     def modifierPassager(self,NEWID,NEWnom,NEWprenom,NEWdocVoyage):
@@ -25,7 +26,7 @@ class Passager:
         self.nom = NEWnom
         self.prenom = NEWprenom
         self.docVoyage = NEWdocVoyage
-        self.fichePassager = [self.ID,self.nom,self.prenom,self.docVoyage,self.reservations]
+        self.fichePassager = [self.ID,self.nom,self.prenom,self.docVoyage,self.reservationsConfirmees]
         self.allPassengers.append(self.fichePassager)
         
     def __del__(self):                                    #PENSER A SUPR PASSAGER DE RESERVATION AVANT DE SUPR PASSAGER
@@ -44,7 +45,7 @@ class Passager:
         return "Cet identifiant n'existe pas"
     
     def listerReservations(self):
-        return self.reservations
+        return self.reservationsConfirmees
         
         
         
@@ -66,19 +67,20 @@ class Reservation:
         if self.capacite == 0:
             print( f"Impossible de réserver sur {self.numeroReservation}, capacité maximum")
         elif self.capacite == 2:
-            passager.reservations.append(self.numeroReservation)
+            passager.reservationsConfirmees.append(self.numeroReservation)
             self.capacite -= 1
             self.passengers.append(f"{passager.nom} {passager.prenom}")
             print (f"Reservation confirmée, une place restante de {passager.nom} {passager.prenom} sur {self.numeroReservation}")
         else : 
-            passager.reservations.append(self.numeroReservation)
+            passager.reservationsConfirmees.append(self.numeroReservation)
             self.capacite -= 1
             self.passengers.append(f"{passager.nom} {passager.prenom}")
             print (f"Reservation confirmée de {passager.nom} {passager.prenom} sur {self.numeroReservation}")
             
     def annuler(self,passager):
-        if self.numeroReservation in passager.reservations:
-            passager.reservations.remove(self.numeroReservation)
+        if self.numeroReservation in passager.reservationsConfirmees:
+            passager.reservationsConfirmees.remove(self.numeroReservation)
+            passager.reservationsAnnulees.append(self.numeroReservation)
             self.capacite += 1
             self.passengers.remove(f"{passager.nom} {passager.prenom}")
             print( f"Annulation confirmée de {passager.nom} {passager.prenom} sur {self.numeroReservation}")
@@ -94,7 +96,8 @@ class Reservation:
 
 
 #TESTS
-"""    
+
+"""
 P1=Passager("P001","Mary","Sacha","FR123")
 print(Passager.allPassengers)
 P1.modifierPassager("P002", "Hazell", "Matthew", "FR456")
@@ -137,11 +140,12 @@ print(P3.listerReservations())
 
 R2.annuler(P1)
 print(P1.listerReservations())
+print(P1.reservationsAnnulees)
 
 print(R1.controlerCapacite())
 print(R2.controlerCapacite())
 
 print(R1.listerPassagers())
 print(R2.listerPassagers())
-
 """
+
