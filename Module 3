@@ -8,12 +8,16 @@ class Porte:
     
     def __init__(self,numero):
         self .numero = numero
+        self.vol = ""
         
     def ajouterPorte(self):
         if self.numero not in Porte.listePorte:
             Porte.listePorte.append(self.numero)
         else:
             print("La Porte", self.numero, "existe déjà") 
+            
+    def affecterVol(self,vol):
+        self.vol = vol
 
 #------------------------------------------------------------------------------------------------------
 
