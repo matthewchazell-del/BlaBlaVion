@@ -6,8 +6,15 @@ from erreurs import exiger, ErreurMetier
 
 
 class Vol:
+    
+    Vols = []
+    
     def __init__(self, numeroVol, origine, destination, date, heure, retard=0, statut="Programmé"): #Le retard est forcément exprimé en minutes
-        self.numero = numeroVol
+        exiger(numeroVol not in Vol.Vols, "Le numéro de vol existe déjà")
+        exiger(datetime.datetime.strptime(date,  "%d/%m/%Y"), "Le foramt attendu pour la date est : JJ/MM/AAAA")
+        exiger(datetime.datetime.strptime(heure, "%Hh%M"), "Le format attendu pour l'heure est : HHhMM")
+        exiger(statut in ["Programmé", "Embarquement", "En vol", "Arrivé", "Annulé"], "Seuls les statuts suivants sont acceptés : Programmé, Embarquement, En vol, Arrivé, Annulé")
+        self.numeroVol = numeroVol
         self.origine = origine
         self.destination = destination
         j, m, a = date.split("/")
@@ -18,15 +25,17 @@ class Vol:
         self.heure = int(h)
         self.minute = int(minute)
         self.date = datetime.datetime(self.annee, self.mois, self.jour, self.heure,  self.minute)
-        self.compagnie = "aucune compagnie"
         self.avion = "aucun avion"
         self.statut = statut
+        Vol.Vols.append(self.numeroVol)
        
     def affecterAvion(self, avion):
         self.avion = avion
          
         
     def modifierVol(self, nouvelleDate, nouvelleHeure):
+        exiger(datetime.datetime.strptime(nouvelleDate,  "%d/%m/%Y"), "Le foramt attendu pour la date est : JJ/MM/AAAA")
+        exiger(datetime.datetime.strptime(nouvelleHeure, "%Hh%M"), "Le format attendu pour l'heure est : HHhMM")
         maintenant = datetime.datetime.now()
         j1, m1, a1 = nouvelleDate.split("/")
         a1 = int(a1)
@@ -51,6 +60,13 @@ class Vol:
         exiger(retard > 0, "Vous ne pouvez pas choisir de retard négatif.")
         self.date += datetime.timedelta(minutes = retard)
         
+    def changerStatut(self, nouveauStatut):
+        exiger(nouveauStatut in ["Programmé", "Embarquement", "En vol", "Arrivé", "Annulé"], "Seuls les statuts suivants sont acceptés : Programmé, Embarquement, En vol, Arrivé, Annulé")
+        self.statut= nouveauStatut
+    
+    def annulerVol(self):
+        self.statut = "Annulé"
+        
         
 class Horaire:
     def __init__(self, date, horairesPrevus, retard=0):
@@ -66,11 +82,12 @@ C1 = M1.Compagnie("AirFrance", "AF", "France")
 A1 = M1.Avion("F-HBXA", "Airbus A380", 180, "En vol")
 
 Vol1 = Vol("AF123-20270315", "Berlin", "Tokyo", "10/12/2026", "10h10")
+Vol2 = Vol("Z2KJVC-hello", "Paris", "New-York", "25/01/2028", "07h12")
 Vol1.affecterAvion(A1)
 print(Vol1.avion.immatriculation)
-Vol1.modifierVol("14/12/2026", "14h42")
-print(Vol1.date)
-Vol1.retarderVol(30)
-print(Vol1.date)
-
-
+print(Vol1.numeroVol)
+print(Vol.Vols)
+Vol2.annulerVol()
+print(Vol2.statut)
+Vol2.changerStatut("En vol")
+print(Vol2.statut)
