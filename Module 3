@@ -6,7 +6,7 @@ from datetime import datetime
 import M1
 import M2
 
-
+from erreur import exiger, ErreurMetier
 
 
 
@@ -20,13 +20,11 @@ class Porte:
         self .numero = numero
         self.vol = ""
         
-    def ajouterPorte(self):
-        if self.numero not in Porte.listePorte:
-            Porte.listePorte.append(self.numero)
-        else:
-            print("La Porte", self.numero, "existe déjà") 
-            
-    def affecterVol(self,vol):
+        exiger(self.numero not in Porte.listePorte, "La porte", self.numero, "existe déjà")
+        Porte.listePorte.append(self.numero)
+        
+
+    def affecterVol(self, vol):
         self.vol = vol
 
 #------------------------------------------------------------------------------------------------------
@@ -35,32 +33,18 @@ class Piste:
     
     listePiste = []
     
-    def __init__(self,numero,longueur,disponibilité = True ):
+    def __init__(self, numero, longueur, disponibilité = True ):
         self.numero = numero
         self.longueur = longueur 
         self.disponibilité = disponibilité
         
-    def ajouterPiste(self,):
-        if self.numero not in Piste.listePiste:
-            Piste.listePiste.append(self.numero)
-        else:
-            print("La piste",self.numero,"existe déja")
+        exiger(self.numero not in Piste.listePiste, "La piste",self.numero,"existe déja")
+        Piste.listePiste.append(self.numero)
+        
             
     def affecterPiste(self,avion):
-        if self.disponibilité == True:
-            self.avion = avion
-            avion.piste = self.numero
-            self.disponibilité = False
-            
-        else:
-            print("La piste",self.numero,"est indisponible")
+        exiger(self.disponobilité == True, "La piste", self.numero, "est indisponible")
+        self.avion = avion
+        self.disponibilité = False
         
 #------------------------------------------------------------------------------------------------------
-
-
-
-
-
-
-
-
