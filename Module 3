@@ -6,45 +6,72 @@ from datetime import datetime
 import M1
 import M2
 
-from erreur import exiger, ErreurMetier
+from erreurs import exiger, ErreurMetier
 
 
-
-#------------------------------------------------------------------------------------------------------
+class Terminal:
+    
+    listeTerminal = []
+    
+    def __init__(self, numero, disponibilite=True):
+        self.numero = numero
+        self.disponibilite = disponibilite
+        
+        exiger(numero not in Terminal.listeTerminal, "Le terminal {self.numero} existe deja.")
+        Terminal.listeTerminal.append(self.numero)
+        
+        
 
 class Porte:
     
     listePorte = []
     
-    def __init__(self,numero):
-        self .numero = numero
+    def __init__(self, numero, terminal, etat="Disponible"):
+        self.numero = numero
         self.vol = ""
+        self.etat = etat
+        self.terminal = terminal
         
-        exiger(self.numero not in Porte.listePorte, "La porte", self.numero, "existe déjà")
+        exiger(numero not in Porte.listePorte, f"La porte {self.numero} existe deja.")
         Porte.listePorte.append(self.numero)
         
 
     def affecterVol(self, vol):
         self.vol = vol
+        self.etat = "Fermee"
 
-#------------------------------------------------------------------------------------------------------
+
 
 class Piste:
     
     listePiste = []
     
-    def __init__(self, numero, longueur, disponibilité = True ):
+    def __init__(self, numero, longueur, disponibilite = True ):
         self.numero = numero
         self.longueur = longueur 
-        self.disponibilité = disponibilité
+        self.disponibilite = disponibilite
         
-        exiger(self.numero not in Piste.listePiste, "La piste",self.numero,"existe déja")
+        exiger(numero not in Piste.listePiste, "La piste {self.numero} existe deja.")
         Piste.listePiste.append(self.numero)
         
             
-    def affecterPiste(self,avion):
-        exiger(self.disponobilité == True, "La piste", self.numero, "est indisponible")
-        self.avion = avion
-        self.disponibilité = False
+    def affecterVol(self,vol):
+        exiger(self.disponibilite == True, "La piste {self.numero} est indisponible")
+        self.vol = vol
+        self.disponibilite = False
         
-#------------------------------------------------------------------------------------------------------
+
+'''
+Vol1 = M2.Vol("AF123-20270315", "Berlin", "Tokyo", "10/12/2026", "10h10")
+
+T1 = Terminal("T1")
+print(T1.numero)
+
+P1 = Porte("P1", T1)
+print(P1.terminal.disponibilite)
+
+Piste1 = Piste("Piste1", 320)
+Piste1.affecterVol(Vol1)
+print(Piste1.vol.numeroVol)
+print(Piste1.disponibilite)
+'''
