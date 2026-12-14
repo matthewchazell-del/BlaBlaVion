@@ -1,0 +1,107 @@
+#Module 4
+#Classes : Passager, Reservation
+
+from datetime import datetime
+
+class Passager:
+    
+    allPassengers=[]
+    
+    def __init__(self,ID,nom,prenom,docVoyage):
+        self.ID = ID
+        self.nom = nom
+        self.prenom = prenom
+        self.docVoyage = docVoyage
+        self.reservations = []
+        self.fichePassager = [self.ID,self.nom,self.prenom,self.docVoyage,self.reservations]
+        self.allPassengers.append(self.fichePassager)
+        
+    def modifierPassager(self,NEWID,NEWnom,NEWprenom,NEWdocVoyage):
+        self.allPassengers.remove(self.fichePassager)
+        self.ID = NEWID
+        self.nom = NEWnom
+        self.prenom = NEWprenom
+        self.docVoyage = NEWdocVoyage
+        self.fichePassager = [self.ID,self.nom,self.prenom,self.docVoyage,self.reservations]
+        self.allPassengers.append(self.fichePassager)
+        
+    def __del__(self):                                    #PENSER A SUPR PASSAGER DE RESERVATION AVANT DE SUPR PASSAGER
+        Passager.allPassengers.remove(self.fichePassager)
+        
+    def rechercherNom(nom):
+        for fiche in Passager.allPassengers:
+            if fiche[1]==nom:
+                return fiche
+        return "Ce nom n'existe pas"
+         
+    def rechercherIdentifiant(ID):
+        for fiche in Passager.allPassengers:
+            if fiche[0]==ID:
+                return fiche
+        return "Cet identifiant n'existe pas"
+    
+    def listerReservations(self):
+        return self.reservations
+        
+        
+        
+        
+class Reservation:
+    
+    allReservations=[]
+    
+    def __init__(self,numeroReservation,vol):
+        self.numeroReservation = numeroReservation
+        self.vol = vol
+        self.capacite = vol.avion.capacite
+        self.dateReservation = datetime.now()
+        self.reservationInfos = [self.numeroReservation,self.vol,self.capacite,self.dateReservation]
+        self.passengers=[]
+        self.allReservations.append(self.numeroReservation)
+        
+    def reserver(self,passager):
+        if self.capacite == 0:
+            return "Impossible de réserver, capacité maximum"
+        elif self.capacite == 2:
+            passager.reservations.append(self.numeroReservation)
+            self.capacite -= 1
+            self.passengers.append(passager)
+            return "Reservation confirmée, une place restante"
+        else : 
+            passager.reservations.append(self.numeroReservation)
+            self.passengers.append(passager)
+            return "Reservation confirmée"
+            
+    def annuler(self,passager):
+        if passager.volReserve == self.vol:
+            passager.reservations.remove(self.numeroReservation)
+            self.capacite += 1
+            self.passengers.remove(passager)
+            return "Annulation confirmée"
+        else :
+            return "Ce passager n'a pas réservé ce vol"
+        
+    def listerPassagers(self):
+        return self.passagers
+    
+    def controlerCapacite(self):
+        return self.capacite
+
+
+
+#TESTS
+"""        
+P1=Passager("P001","Mary","Sacha","FR123")
+print(Passager.allPassengers)
+P1.modifierPassager("P002", "Hazell", "Matthew", "FR456")
+print(Passager.allPassengers)
+del P1
+print(Passager.allPassengers)
+P1=Passager("P001","Mary","Sacha","FR123")
+P2=Passager("P002", "Hazell", "Matthew", "FR456")
+P3=Passager("P003","Gautier","Leopold","FR789")
+print(Passager.allPassengers)
+print(Passager.rechercherIdentifiant("P003"))
+print(Passager.rechercherIdentifiant("P004"))
+print(Passager.rechercherNom("Hazell"))
+"""
