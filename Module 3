@@ -72,22 +72,22 @@ class Porte:
 
 #------------------------------------------------------------------------------------------------------
 
-class piste:
+class Piste:
     
-    listepiste = []
+    listePiste = []
     
     def __init__(self,numero,longueur,disponibilité = True ):
         self.numero = numero
         self.longueur = longueur 
         self.disponibilité = disponibilité
         
-    def ajouteropiste(self,):
-        if self.numero not in piste.listepiste:
-            piste.listepiste.append(self.numero)
+    def ajouterPiste(self,):
+        if self.numero not in Piste.listePiste:
+            Piste.listePiste.append(self.numero)
         else:
             print("La piste",self.numero,"existe déja")
             
-    def affecterpiste(self,avion):
+    def affecterPiste(self,avion):
         if self.disponibilité == True:
             self.avion = avion
             avion.piste = self.numero
@@ -95,6 +95,7 @@ class piste:
             
         else:
             print("La piste",self.numero,"est indisponible")
+        
 #------------------------------------------------------------------------------------------------------
 
 
