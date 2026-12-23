@@ -1,0 +1,183 @@
+#Module 5
+#Classes : Gestion, Carte_Embarquement
+    
+from datetime import datetime
+
+import M1
+import M2 #Un vol associé à un avion contient déja les sièges sous le nom "dict_siege_passager"
+import M3
+import M4
+
+
+
+class Gestion:
+    
+    enregistres=[]
+    embarques=[]
+    
+    def __init__(self, passager, reservation):
+        self.passager = passager
+        self.reservation = reservation
+        self.statutGestion = ""
+        if self.reservation.numeroReservation not in self.passager.reservationsConfirmees :
+            self.statutGestion = "Non réservé"
+        elif self.reservation.numeroReservation in self.passager.reservationsConfirmees :
+            self.statutGestion = "Réservé"
+     
+        
+        
+    def enregistrer(self): #Vérification de la réservation
+        if self.reservation.vol.statut == "Programme" or "Embarquement" : 
+            if self.reservation.numeroReservation not in self.passager.reservationsConfirmees :
+                self.statutGestion = "Non enregistré"
+                print(f"Enregistrement impossible, {self.passager.nom} {self.passager.prenom} n'a pas réservé {self.reservation.numeroReservation}")
+            elif self.reservation.numeroReservation in self.passager.reservationsConfirmees :
+                self.statutGestion = "Enregistré"
+                Gestion.enregistres.append(self.passager.ID)
+                print(f"Enregistrement confirmé de {self.passager.nom} {self.passager.prenom} pour {self.reservation.numeroReservation}")
+        else:
+            print("Enregistrement impossible sur un vol annulé, en vol ou arrivé")
+            
+            
+            
+    def confirmerEmbarquement(self):
+        if self.reservation.vol.statut == "Embarquement" : 
+            
+            if self.statutGestion == "Enregistré":
+                self.statutGestion = "Embarqué"
+                Gestion.embarques.append(self.passager.ID)
+                print(f"Embarquement confirmé pour {self.passager.nom} {self.passager.prenom}")
+                
+            else : 
+                print(f"Le passager {self.passager.nom} {self.passager.prenom} doit d'abord être enregistré")
+            
+        else:
+            print("Embarquement impossible, l'avion n'est pas en embarquement")
+        
+        
+        
+    def presenterSieges(self):
+        for x in range (0,len(self.reservation.vol.dict_siege_passager.items()), 6):
+            print(f"{list(self.reservation.vol.dict_siege_passager.keys())[x]:<3} : {list(self.reservation.vol.dict_siege_passager.values())[x]:<10}\t{list(self.reservation.vol.dict_siege_passager.keys())[x+1]:<3} : {list(self.reservation.vol.dict_siege_passager.values())[x+1]:<10}\t{list(self.reservation.vol.dict_siege_passager.keys())[x+2]:<3} : {list(self.reservation.vol.dict_siege_passager.values())[x+2]:<10}\t{list(self.reservation.vol.dict_siege_passager.keys())[x+3]:<3} : {list(self.reservation.vol.dict_siege_passager.values())[x+3]:<10}\t{list(self.reservation.vol.dict_siege_passager.keys())[x+4]:<3} : {list(self.reservation.vol.dict_siege_passager.values())[x+4]:<10}\t{list(self.reservation.vol.dict_siege_passager.keys())[x+5]:<3} : {list(self.reservation.vol.dict_siege_passager.values())[x+5]:<10}")
+
+
+
+    def reserverSiege(self,numeroSiege):
+        self.numeroSiege=numeroSiege
+        if self.numeroSiege in self.reservation.vol.dict_siege_passager.keys() : 
+            
+            if self.reservation.vol.statut == "Programme" or "Embarquement" : 
+            
+                if self.reservation.vol.dict_siege_passager[self.numeroSiege] == "Vide":
+                    self.reservation.vol.dict_siege_passager[self.numeroSiege] = self.passager.ID
+                    
+                elif self.reservation.vol.dict_siege_passager[self.numeroSiege] == self.passager.ID :
+                    print (f"Le passager {self.passager.nom} {self.passager.prenom} a déjà réservé le siège {self.numeroSiege}")
+                else:
+                    print (f"Réservation du siège {self.numeroSiege} impossible, déjà réservé")
+                
+            else:
+                print("Réservation de siège impossible sur un vol annulé, en vol ou arrivé")
+                
+        else : 
+            print("Siège innexistant")
+            
+            
+            
+    def changerSiege(self,newNumeroSiege):
+        self.newNumeroSiege = newNumeroSiege
+        if self.newNumeroSiege in self.reservation.vol.dict_siege_passager.keys() : 
+                
+            if self.reservation.vol.statut == "Programme" or "Embarquement" : 
+            
+                if self.reservation.vol.dict_siege_passager[self.newNumeroSiege] == "Vide":
+                    for siege, passager in self.reservation.vol.dict_siege_passager.items():
+                        if passager == self.passager.ID:
+                            self.reservation.vol.dict_siege_passager[siege] = "Vide"
+                    self.reservation.vol.dict_siege_passager[self.newNumeroSiege] = self.passager.ID
+                    
+                elif self.reservation.vol.dict_siege_passager[self.newNumeroSiege] == self.passager.ID :
+                    print (f"Le passager {self.passager.nom} {self.passager.prenom} a déjà réservé le siège {self.newNumeroSiege}")
+                else:
+                    print (f"Réservation du siège {self.newNumeroSiege} impossible, déjà réservé par un autre passager")
+                    
+            else:
+                print("Changement de siège impossible sur un vol annulé, en vol ou arrivé")
+                
+        else : 
+            print("Siège innexistant")
+        
+    
+    
+    def lister(self):
+        print(f"Enregistrés : {Gestion.enregistres}\nEmbarqués : {Gestion.embarques}")
+        
+        
+        
+#Règle de gestion : annuler une résa annule enregistrement et siege
+
+#Prod de la carte d'embarquement 
+
+
+
+
+
+
+
+
+class Carte_Embarquement:
+    pass
+
+
+
+
+
+#TESTS
+
+C1 = M1.Compagnie("AirFrance", "AF", "France")
+C2 = M1.Compagnie("Ryanair", "FR", "Irlande")
+
+A1 = M1.Avion("F-HBXA", "Airbus A380", 6, "En vol")
+C1.ajouterAvion(A1)
+A2 = M1.Avion("Q-JUHG", "Airbus A380", 180, "En vol")
+C2.ajouterAvion(A2)
+
+V1 = M2.Vol("AF123-20270315", "Berlin", "Tokyo", "10/12/2026", "10h10", 0, "Embarquement")
+V1.affecterAvion(A1)
+V2 = M2.Vol("FR123-20270315", "NewYork", "Madrid", "18/01/2027", "14h40")
+V2.affecterAvion(A2)
+
+P1=M4.Passager("P001","Mary","Sacha","FR123")
+P2=M4.Passager("P002", "Hazell", "Matthew", "FR456")
+P3=M4.Passager("P003","Gautier","Leopold","FR789")
+
+R1 = M4.Reservation("R001", V1)
+R2 = M4.Reservation("R002", V2)
+
+R1.reserver(P1) 
+R1.reserver(P2) 
+R2.reserver(P1) 
+R2.reserver(P3) 
+
+G1 = Gestion(P1,R1)
+G2 = Gestion(P2,R1)
+G3 = Gestion(P3,R1)
+
+G1.presenterSieges()
+G1.reserverSiege("A1")
+G1.presenterSieges()
+G2.presenterSieges()
+G1.reserverSiege("A1")
+G2.reserverSiege("A1")
+G2.reserverSiege("E1")
+G2.presenterSieges()
+G1.changerSiege("B1")
+G1.presenterSieges()
+
+G1.enregistrer()
+G1.confirmerEmbarquement()
+G3.enregistrer()
+G2.confirmerEmbarquement()
+G2.enregistrer()
+G1.lister()
+
