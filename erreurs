@@ -1,0 +1,8 @@
+# Erreurs permet de poser une condition et si elle n'est pas respectée, de dire quel est le problème. 
+
+class ErreurMetier(Exception):
+    pass
+
+def exiger(condition, message):
+    if not condition :
+        raise ErreurMetier(message)
