@@ -29,8 +29,17 @@ class Vol:
         self.statut = statut
         Vol.Vols.append(self.numeroVol)
        
-    def affecterAvion(self, avion):
+    def affecterAvion(self, avion): #Affecter avion à vol + création des sièges 
         self.avion = avion
+        
+        self.nbrSiegesTotal = avion.capacite
+        self.nbrRangee = int(self.nbrSiegesTotal / 6)
+        self.numeroSiegesTotal = []
+        for x in range(1,self.nbrRangee+1) :
+            self.numeroSiegesTotal.extend([f"A{str(x)}",f"B{str(x)}",f"C{str(x)}",f"D{str(x)}",f"E{str(x)}",f"F{str(x)}"])
+        self.dict_siege_passager = {}
+        for s in self.numeroSiegesTotal:
+            self.dict_siege_passager[s] = "Vide"
          
         
     def modifierVol(self, nouvelleDate, nouvelleHeure):
