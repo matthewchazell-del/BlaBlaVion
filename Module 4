@@ -64,18 +64,22 @@ class Reservation:
         self.allReservations.append(self.numeroReservation)
         
     def reserver(self,passager):
-        if self.capacite == 0:
-            print( f"Impossible de réserver sur {self.numeroReservation}, capacité maximum")
-        elif self.capacite == 2:
-            passager.reservationsConfirmees.append(self.numeroReservation)
-            self.capacite -= 1
-            self.passengers.append(f"{passager.nom} {passager.prenom}")
-            print (f"Reservation confirmée, une place restante de {passager.nom} {passager.prenom} sur {self.numeroReservation}")
-        else : 
-            passager.reservationsConfirmees.append(self.numeroReservation)
-            self.capacite -= 1
-            self.passengers.append(f"{passager.nom} {passager.prenom}")
-            print (f"Reservation confirmée de {passager.nom} {passager.prenom} sur {self.numeroReservation}")
+        if self.vol.statut == "Programme":
+            if self.capacite == 0:
+                print( f"Impossible de réserver sur {self.numeroReservation}, capacité maximum")
+            elif self.capacite == 2:
+                passager.reservationsConfirmees.append(self.numeroReservation)
+                self.capacite -= 1
+                self.passengers.append(f"{passager.nom} {passager.prenom}")
+                print (f"Reservation confirmée, une place restante de {passager.nom} {passager.prenom} sur {self.numeroReservation}")
+            else : 
+                passager.reservationsConfirmees.append(self.numeroReservation)
+                self.capacite -= 1
+                self.passengers.append(f"{passager.nom} {passager.prenom}")
+                print (f"Reservation confirmée de {passager.nom} {passager.prenom} sur {self.numeroReservation}")
+        else :
+            del self
+            print("Une réservation ne peut être créée que pour un vol en statut : 'Programme'")
             
     def annuler(self,passager):
         if self.numeroReservation in passager.reservationsConfirmees:
